@@ -1,0 +1,7 @@
+PROMPT LOG - Member 2 (Checklist & Validation)
+
+Prompt 1: <paste the prompt you used>
+Result: <what the AI gave>
+Verification: <what you ran, and whether it worked or failed and why>
+
+Prompt 2: ...
