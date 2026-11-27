@@ -6,6 +6,23 @@
 </head>
 <body>
 <h1>Course File Maintenance Dashboard</h1>
+<form action="/scan" method="POST" enctype="multipart/form-data">
+
+    <label>Course Code:</label>
+    <input type="text" name="course_code"
+           placeholder="Enter course code" required>
+
+    <br><br>
+
+    <label>Select Course Folder:</label>
+    <input type="file" name="files"
+           webkitdirectory multiple required>
+
+    <br><br>
+
+    <button type="submit">Scan Folder</button>
+
+</form>
 
 <h2>Python Programming</h2>
 
