@@ -2,13 +2,17 @@ import csv
 from reportlab.platypus import SimpleDocTemplate, Paragraph, Spacer, Table
 from reportlab.lib.styles import getSampleStyleSheet
 from reportlab.lib import colors
+from result_processor import generate_summary
 def generate_csv_report(files, filename="course_report.csv"):
     with open(filename, "w", newline="") as file:
         writer = csv.writer(file)
 
         writer.writerow(["Course File Maintenance Report"])
         writer.writerow(["Course Name", "Python Programming"])
-        writer.writerow(["Completion", "66.67%"])
+        statuses = [status for file_name, status in files]
+        summary = generate_summary(statuses)
+
+        writer.writerow(["Completion", str(round(summary["completion"], 2)) + "%"])
         writer.writerow([])
         writer.writerow(["File Name", "Status"])
 
@@ -39,10 +43,13 @@ def generate_pdf_report(files, filename="course_report.pdf"):
         styles["Normal"]
     ))
 
+    statuses = [status for file_name, status in files]
+    summary = generate_summary(statuses)
+
     elements.append(Paragraph(
-        "Completion: 66.67%",
-        styles["Normal"]
-    ))
+    f"Completion: {round(summary['completion'], 2)}%",
+    styles["Normal"]
+   ))
 
     elements.append(Spacer(1, 20))
 
