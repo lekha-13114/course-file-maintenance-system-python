@@ -1,0 +1,14 @@
+{
+  "SYLLABUS": {"name": "Syllabus", "required": true, "extensions": ["pdf"]},
+  "COURSE_PLAN": {"name": "Course Plan", "required": true, "extensions": ["pdf", "docx"]},
+  "LECTURE_NOTES": {"name": "Lecture Notes", "required": true, "extensions": ["pdf", "pptx", "docx"]},
+  "CAT1_QP": {"name": "CAT-1 Question Paper", "required": true, "extensions": ["pdf", "docx"]},
+  "CAT1_KEY": {"name": "CAT-1 Answer Key", "required": true, "extensions": ["pdf", "docx"]},
+  "CAT2_QP": {"name": "CAT-2 Question Paper", "required": true, "extensions": ["pdf", "docx"]},
+  "CAT2_KEY": {"name": "CAT-2 Answer Key", "required": true, "extensions": ["pdf", "docx"]},
+  "ENDSEM_QP": {"name": "End-Semester Question Paper", "required": true, "extensions": ["pdf", "docx"]},
+  "ATTENDANCE": {"name": "Attendance Sheet", "required": true, "extensions": ["pdf", "xlsx"]},
+  "MARKS": {"name": "Marks Sheet", "required": true, "extensions": ["pdf", "xlsx"]},
+  "CO_PO": {"name": "CO-PO Attainment", "required": true, "extensions": ["pdf", "xlsx"]},
+  "SAMPLE_SCRIPTS": {"name": "Sample Answer Scripts", "required": false, "extensions": ["pdf"]}
+}
