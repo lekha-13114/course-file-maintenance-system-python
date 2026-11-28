@@ -1,0 +1,24 @@
+# Course File Maintenance System
+
+## Project Description
+The Course File Maintenance System is a Python-based application designed to manage course information and checklist files efficiently using a MySQL database.
+
+## Features
+- Course management
+- Checklist file management
+- Input validation
+- Duplicate checklist file prevention
+
+## Technologies Used
+- Python
+- MySQL
+
+## Setup Instructions
+1. Install Python and MySQL.
+2. Create the required MySQL database.
+3. Configure the database connection in the project.
+4. Install any required Python packages.
+5. Run the main Python program.
+
+## Contributors
+- Member 1: Course and checklist management
