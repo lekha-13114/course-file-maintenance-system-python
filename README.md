@@ -2,7 +2,7 @@
 
 ## 1. Project Overview
 
-The Course File Maintenance System is a Python-based application designed to help manage and verify course documents.
+The Course File Maintenance System is a Python-based application designed to manage and verify course documents.
 
 It checks whether required course documents are available, identifies missing or incorrectly named files, calculates completion percentage and generates reports.
 
@@ -16,6 +16,7 @@ It checks whether required course documents are available, identifies missing or
 - Course completion percentage calculation
 - Flask-based dashboard
 - CSV and PDF report generation
+- MySQL database integration
 - Automated testing using pytest and GitHub Actions
 
 ## 3. Technologies Used
@@ -28,6 +29,7 @@ It checks whether required course documents are available, identifies missing or
 - Git and GitHub
 - GitHub Actions
 - ReportLab
+- python-dotenv
 
 ## 4. Project Structure
 
@@ -56,9 +58,11 @@ Course-File-Maintenance/
 ├── checklist.py
 ├── checklist.json
 ├── file_scanner.py
+├── database_scanner.py
 ├── naming.py
 ├── result_processor.py
 ├── report_generator.py
+├── course_file_system.sql
 └── README.md
 ```
 
@@ -67,37 +71,77 @@ Course-File-Maintenance/
 Install Python and the required libraries.
 
 ```bash
-pip install flask pytest reportlab mysql-connector-python
+pip install flask pytest reportlab mysql-connector-python python-dotenv
 ```
 
-MySQL Server must also be installed and configured for database-related features.
+MySQL Server and MySQL Workbench should also be installed.
 
-Configure the database connection using your local MySQL credentials. Do not upload passwords to GitHub.
+6. Database Configuration
 
-## 6. Running the Application
+Start your MySQL Server.
 
-Run the following command:
+Open MySQL Workbench.
 
-```bash
+Import course_file_system.sql to create the database, tables and sample records.
+
+Create a .env file in the project root folder.
+
+Add the following line to .env:
+
+DB_PASSWORD=your_mysql_password
+
+Replace your_mysql_password with your local MySQL password.
+
+Important: Do not upload the .env file or database password to GitHub.
+
+7. Running the Application
+
+Run the following command from the project folder:
+
 python app.py
-```
 
 Open the application in your browser:
 
-```text
 http://127.0.0.1:5000/
-```
 
-Enter the course code, select the course folder and click Scan Folder.
+Select the course, upload the course folder and click Scan Folder.
 
-## 7. Running Tests
+The application displays the scanning results and completion percentage.
 
-Run the independent Python tests:
+8. Report Generation
 
-```bash
-python -m pytest tests/test_results.py tests/test_naming.py -v
-```
+The application supports:
+
+CSV report download
+
+PDF report download
+
+Reports include the selected course name, file statuses and completion summary.
+
+9. Running Tests
+
+Run all local tests using:
+
+python -m pytest -v
+
+The project currently has 12 passing automated tests.
 
 Database-related tests require a working MySQL connection.
 
-GitHub Actions automatically runs the independent tests when code is pushed or a
+10. GitHub Actions
+
+GitHub Actions is used to automatically execute the independent Python tests when code is pushed to GitHub or a pull request is created.
+
+This helps verify that the tested functionality continues to work after code changes.
+
+11. Expected Output
+
+The application classifies course documents into three categories:
+
+Available: Correctly named documents with accepted file extensions.
+
+Missing: Required documents that have not been uploaded.
+
+Incorrect: Documents that do not satisfy the naming or file-type requirements.
+
+The dashboard displays the document status and overall completion percentage.
