@@ -3,12 +3,12 @@ from reportlab.platypus import SimpleDocTemplate, Paragraph, Spacer, Table
 from reportlab.lib.styles import getSampleStyleSheet
 from reportlab.lib import colors
 from result_processor import generate_summary
-def generate_csv_report(files, filename="course_report.csv"):
+def generate_csv_report(files, course_name, filename="course_report.csv"):
     with open(filename, "w", newline="") as file:
         writer = csv.writer(file)
 
         writer.writerow(["Course File Maintenance Report"])
-        writer.writerow(["Course Name", "Python Programming"])
+        writer.writerow(["Course Name", course_name])
         statuses = [status for file_name, status in files]
         summary = generate_summary(statuses)
 
@@ -18,14 +18,8 @@ def generate_csv_report(files, filename="course_report.csv"):
 
         for file_name, status in files:
             writer.writerow([file_name, status])
-files = [
-    ("Syllabus.pdf", "available"),
-    ("Lesson_Plan.pdf", "missing"),
-    ("Notes.pdf", "incorrect")
-]
 
-generate_csv_report(files)
-def generate_pdf_report(files, filename="course_report.pdf"):
+def generate_pdf_report(files, course_name, filename="course_report.pdf"):
     doc = SimpleDocTemplate(filename)
 
     styles = getSampleStyleSheet()
@@ -39,7 +33,7 @@ def generate_pdf_report(files, filename="course_report.pdf"):
     elements.append(Spacer(1, 20))
 
     elements.append(Paragraph(
-        "Course Name: Python Programming",
+        f"Course Name: {course_name}",
         styles["Normal"]
     ))
 
@@ -68,6 +62,3 @@ def generate_pdf_report(files, filename="course_report.pdf"):
 
     doc.build(elements)
 
-print("CSV report generated successfully!")
-generate_pdf_report(files)
-print("PDF report generated successfully!")

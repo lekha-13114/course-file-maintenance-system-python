@@ -8,9 +8,15 @@
 <h1>Course File Maintenance Dashboard</h1>
 <form action="/scan" method="POST" enctype="multipart/form-data">
 
-    <label>Course Code:</label>
-    <input type="text" name="course_code"
-           placeholder="Enter course code" required>
+    <label>Select Course:</label>
+<select name="course_code" required>
+    <option value="">Choose a course</option>
+    {% for course in courses %}
+        <option value="{{ course[2] }}">
+            {{ course[1] }} ({{ course[2] }})
+        </option>
+    {% endfor %}
+</select>
 
     <br><br>
 
