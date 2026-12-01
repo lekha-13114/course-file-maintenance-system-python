@@ -1,0 +1,7 @@
+__pycache__/
+.pytest_cache/
+.env
+uploads/
+test_course_files/
+course_report.csv
+course_report.pdf

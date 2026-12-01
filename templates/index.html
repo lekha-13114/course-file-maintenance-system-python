@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Course File Maintenance</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<h1>Course File Maintenance Dashboard</h1>
+<form action="/scan" method="POST" enctype="multipart/form-data">
+
+    <label>Select Course:</label>
+<select name="course_code" required>
+    <option value="">Choose a course</option>
+    {% for course in courses %}
+        <option value="{{ course[2] }}">
+            {{ course[1] }} ({{ course[2] }})
+        </option>
+    {% endfor %}
+</select>
+
+    <br><br>
+
+    <label>Select Course Folder:</label>
+    <input type="file" name="files"
+           webkitdirectory multiple required>
+
+    <br><br>
+
+    <button type="submit">Scan Folder</button>
+
+</form>
+
+<h2>Python Programming</h2>
+
+<div class="cards">
+
+    <div class="card">
+        <h3>Total Files</h3>
+        <p>{{ total }}</p>
+    </div>
+
+    <div class="card">
+        <h3>Available</h3>
+        <p>{{ available }}</p>
+    </div>
+
+    <div class="card">
+        <h3>Missing</h3>
+        <p>{{ missing }}</p>
+    </div>
+
+    <div class="card">
+        <h3>Incorrect</h3>
+        <p>{{ incorrect }}</p>
+    </div>
+
+</div>
+
+<h3>Completion: {{ completion }}%</h3>
+
+<div class="progress">
+    <div class="progress-bar" style="width: {{ completion }}%;"></div>
+</div>
+
+<h3>File Status</h3>
+
+<ul>
+   {% for file_name, status in files %}
+    <li>
+        {{ file_name }} -
+        <span class="{{ status }}">{{ status }}</span>
+    </li>
+{% endfor %}
+</ul>
+<h3>Download Reports</h3>
+
+<a href="/download/csv">
+    <button>Download CSV Report</button>
+</a>
+
+<a href="/download/pdf">
+    <button>Download PDF Report</button>
+</a>
+</body>
+</html>
