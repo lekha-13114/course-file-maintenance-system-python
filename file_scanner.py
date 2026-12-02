@@ -1,32 +1,40 @@
-import os
-from checklist import load_checklist
-from naming import validate_name
-def scan_folder(folder_path, course_code):
 
-    checklist = load_checklist()
+import os
+from naming import validate_name
+
+
+def scan_files(folder_path, course_code, checklist):
+    """
+    Scan a folder and validate every file's name.
+
+    Returns a list of dictionaries containing each filename,
+    its validation status, reason and possible suggestion.
+    """
+
+    if not os.path.exists(folder_path):
+        raise ValueError("Folder does not exist")
+
+    if not os.path.isdir(folder_path):
+        raise ValueError("Provided path is not a folder")
 
     results = []
-    found_documents = set()
-    for filename in os.listdir(folder_path):
 
+    for filename in sorted(os.listdir(folder_path)):
         file_path = os.path.join(folder_path, filename)
 
-        if os.path.isfile(file_path):
+        # Ignore subfolders
+        if not os.path.isfile(file_path):
+            continue
 
-            is_valid, reason, suggestion = validate_name(
-                filename, course_code, checklist
-            )
-            if is_valid:
-                results.append((filename, "available"))
-                doc_code = filename.split("_", 2)[2].rsplit(".", 1)[0]
-                found_documents.add(doc_code)
+        is_valid, reason, suggestion = validate_name(
+            filename, course_code, checklist
+        )
 
-            else:
-                results.append((filename, "incorrect"))
-    for doc_code, item in checklist.items():
-
-        if item["required"] and doc_code not in found_documents:
-
-            results.append((item["name"], "missing"))
+        results.append({
+            "filename": filename,
+            "valid": is_valid,
+            "reason": reason,
+            "suggestion": suggestion
+        })
 
     return results
