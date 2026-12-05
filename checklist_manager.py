@@ -6,12 +6,14 @@ load_dotenv()
 
 def connect_db():
     return mysql.connector.connect(
-        host="localhost",
-        user="root",
+        host=os.getenv("DB_HOST", "localhost"),
+        port=int(os.getenv("DB_PORT", 3306)),
+        user=os.getenv("DB_USER", "root"),
         password=os.getenv("DB_PASSWORD"),
-        database="course_file_system"
+        database=os.getenv("DB_NAME", "course_file_system"),
+        ssl_ca=os.getenv("DB_SSL_CA"),
+        ssl_verify_cert=True
     )
-
 
 def add_required_file(course_id, file_name, file_type):
 
